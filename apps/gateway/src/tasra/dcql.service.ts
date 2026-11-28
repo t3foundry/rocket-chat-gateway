@@ -14,7 +14,6 @@ import { ApiException } from '../common/api-exception';
 import { GATEWAY_CONFIG, type GatewayConfig } from '../config/configuration';
 import { TasraDeploymentService } from './deployment.service';
 import { TasraSlotRuleService } from './slot-rule.service';
-// eslint-disable-next-line no-restricted-imports
 import networkManifest from './network.json';
 
 /**
@@ -96,15 +95,11 @@ export class TasraDcqlService {
     const cached = this.cache.get(slotId);
     if (cached !== undefined) return cached;
 
-    try {
-      const keyValue = await this.fetchKeyValue(slotId);
-      this.cache.set(slotId, keyValue);
-      return keyValue;
-    } catch (error) {
-      // A fetch failure with no cached entry is fatal — there is nothing to
-      // fall back to. The caller receives the original error.
-      throw error;
-    }
+    // A fetch failure with no cached entry is fatal: there is nothing to fall
+    // back to, so the caller receives the original error.
+    const keyValue = await this.fetchKeyValue(slotId);
+    this.cache.set(slotId, keyValue);
+    return keyValue;
   }
 
   /**
