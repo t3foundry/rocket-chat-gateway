@@ -12,12 +12,7 @@ import { TasraStatusListController } from './status-list.controller';
 import { TasraStatusListService } from './status-list.service';
 
 @Module({
-  controllers: [
-    TasraDeploymentController,
-    TasraIssuerController,
-    PublicKeyController,
-    TasraStatusListController,
-  ],
+  controllers: [TasraDeploymentController, TasraIssuerController, PublicKeyController, TasraStatusListController],
   providers: [
     TasraDcqlService,
     TasraDeploymentService,
